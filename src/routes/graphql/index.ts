@@ -7,8 +7,10 @@ import {
   GraphQLSchema,
   GraphQLString,
   graphql,
+  GraphQLNonNull,
 } from 'graphql';
 import { UUIDType } from './types/uuid.js';
+import { MemberTypeIdEnum } from './types/memberTypeIdEnum.js';
 
 const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
   const { prisma } = fastify;
@@ -16,7 +18,7 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
   const MemberType = new GraphQLObjectType({
     name: 'MemberType',
     fields: () => ({
-      id: { type: GraphQLString },
+      id: { type: MemberTypeIdEnum },
       discount: { type: GraphQLFloat },
       postsLimitPerMonth: { type: GraphQLFloat },
     }),
@@ -103,6 +105,30 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
       profiles: {
         type: new GraphQLList(Profile),
         resolve: async () => (await prisma.profile.findMany()) ?? [],
+      },
+      memberType: {
+        type: MemberType,
+        args: { id: { type: MemberTypeIdEnum } },
+        resolve: async (_, { id }) =>
+          await prisma.memberType.findUniqueOrThrow({ where: { id } }),
+      },
+      post: {
+        type: Post,
+        args: { id: { type: new GraphQLNonNull(UUIDType) } },
+        resolve: async (_, { id }) =>
+          await prisma.post.findUniqueOrThrow({ where: { id } }),
+      },
+      user: {
+        type: User,
+        args: { id: { type: new GraphQLNonNull(UUIDType) } },
+        resolve: async (_, { id }) =>
+          await prisma.user.findUniqueOrThrow({ where: { id } }),
+      },
+      profile: {
+        type: Profile,
+        args: { id: { type: new GraphQLNonNull(UUIDType) } },
+        resolve: async (_, { id }) =>
+          await prisma.profile.findUniqueOrThrow({ where: { id } }),
       },
     }),
   });
