@@ -110,25 +110,22 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
         type: MemberType,
         args: { id: { type: MemberTypeIdEnum } },
         resolve: async (_, { id }) =>
-          await prisma.memberType.findUniqueOrThrow({ where: { id } }),
+          await prisma.memberType.findUnique({ where: { id } }),
       },
       post: {
         type: Post,
         args: { id: { type: new GraphQLNonNull(UUIDType) } },
-        resolve: async (_, { id }) =>
-          await prisma.post.findUniqueOrThrow({ where: { id } }),
+        resolve: async (_, { id }) => await prisma.post.findUnique({ where: { id } }),
       },
       user: {
         type: User,
         args: { id: { type: new GraphQLNonNull(UUIDType) } },
-        resolve: async (_, { id }) =>
-          await prisma.user.findUniqueOrThrow({ where: { id } }),
+        resolve: async (_, { id }) => await prisma.user.findUnique({ where: { id } }),
       },
       profile: {
         type: Profile,
         args: { id: { type: new GraphQLNonNull(UUIDType) } },
-        resolve: async (_, { id }) =>
-          await prisma.profile.findUniqueOrThrow({ where: { id } }),
+        resolve: async (_, { id }) => await prisma.profile.findUnique({ where: { id } }),
       },
     }),
   });
