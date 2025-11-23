@@ -2,17 +2,13 @@ import { GraphQLNonNull, GraphQLObjectType } from 'graphql';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { DefaultArgs } from '@prisma/client/runtime/library.js';
 import { ChangePostInput, CreatePostInput, Post } from './post.js';
-import { ChangeUserInput, CreateUserInput } from './user.js';
-import { ChangeProfileInput, CreateProfileInput } from './profile.js';
+import { ChangeUserInput, CreateUserInput, User } from './user.js';
+import { ChangeProfileInput, CreateProfileInput, Profile } from './profile.js';
 import { UUIDType } from './uuid.js';
 
-interface Props {
-  prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>;
-  User: GraphQLObjectType<any, any>;
-  Profile: GraphQLObjectType<any, any>;
-}
-
-export function createMutationType({ prisma, User, Profile }: Props) {
+export function createMutationType(
+  prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+) {
   const Mutation = new GraphQLObjectType({
     name: 'Mutation',
     fields: () => ({

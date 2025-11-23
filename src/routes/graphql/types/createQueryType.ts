@@ -5,14 +5,12 @@ import { UUIDType } from './uuid.js';
 import { MemberType } from './memberType.js';
 import { MemberTypeIdEnum } from './memberType.js';
 import { Post } from './post.js';
+import { Profile } from './profile.js';
+import { User } from './user.js';
 
-interface Props {
-  prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>;
-  Profile: GraphQLObjectType<any, any>;
-  User: GraphQLObjectType<any, any>;
-}
-
-export function createQueryType({ prisma, Profile, User }: Props) {
+export function createQueryType(
+  prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>,
+) {
   const Query = new GraphQLObjectType({
     name: 'Query',
     fields: () => ({
