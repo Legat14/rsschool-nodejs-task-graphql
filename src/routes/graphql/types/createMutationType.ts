@@ -94,6 +94,32 @@ export function createMutationType({ prisma, User, Profile }: Props) {
         resolve: async (_, { id, dto }) =>
           await prisma.profile.update({ where: { id }, data: dto }),
       },
+      subscribeTo: {
+        type: UUIDType,
+        args: {
+          userId: { type: new GraphQLNonNull(UUIDType) },
+          authorId: { type: new GraphQLNonNull(UUIDType) },
+        },
+        resolve: async (_, { userId, authorId }) => {
+          await prisma.subscribersOnAuthors.create({
+            data: { subscriberId: userId, authorId },
+          });
+          return authorId;
+        },
+      },
+      unsubscribeFrom: {
+        type: UUIDType,
+        args: {
+          userId: { type: new GraphQLNonNull(UUIDType) },
+          authorId: { type: new GraphQLNonNull(UUIDType) },
+        },
+        resolve: async (_, { userId, authorId }) => {
+          await prisma.subscribersOnAuthors.delete({
+            where: { subscriberId_authorId: { subscriberId: userId, authorId } },
+          });
+          return authorId;
+        },
+      },
     }),
   });
 
