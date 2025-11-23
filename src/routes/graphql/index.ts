@@ -1,9 +1,10 @@
+import { GraphQLSchema, graphql } from 'graphql';
 import { FastifyPluginAsyncTypebox } from '@fastify/type-provider-typebox';
 import { createGqlResponseSchema, gqlResponseSchema } from './schemas.js';
-import { GraphQLSchema, graphql } from 'graphql';
-import { createProfileType } from './types/createProfileType.js';
-import { createUserType } from './types/createUserType.js';
+import { createProfileType } from './types/profile.js';
+import { createUserType } from './types/user.js';
 import { createQueryType } from './types/createQueryType.js';
+import { createMutationType } from './types/createMutationType.js';
 
 const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
   const { prisma } = fastify;
@@ -11,8 +12,9 @@ const plugin: FastifyPluginAsyncTypebox = async (fastify) => {
   const Profile = createProfileType(prisma);
   const User = createUserType({ prisma, Profile });
   const Query = createQueryType({ prisma, Profile, User });
+  const Mutation = createMutationType({ prisma, Profile, User });
 
-  const schema = new GraphQLSchema({ query: Query });
+  const schema = new GraphQLSchema({ query: Query, mutation: Mutation });
 
   fastify.route({
     url: '/',

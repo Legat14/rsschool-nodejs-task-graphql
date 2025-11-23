@@ -1,5 +1,13 @@
-import { GraphQLFloat, GraphQLObjectType } from 'graphql';
-import { MemberTypeIdEnum } from './MemberTypeIdEnum.js';
+import { GraphQLEnumType, GraphQLFloat, GraphQLObjectType } from 'graphql';
+import { MemberTypeId } from '../../member-types/schemas.js';
+
+export const MemberTypeIdEnum = new GraphQLEnumType({
+  name: 'MemberTypeId',
+  values: {
+    [MemberTypeId.BASIC]: { value: MemberTypeId.BASIC },
+    [MemberTypeId.BUSINESS]: { value: MemberTypeId.BUSINESS },
+  },
+});
 
 export const MemberType = new GraphQLObjectType({
   name: 'MemberType',

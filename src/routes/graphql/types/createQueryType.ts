@@ -2,9 +2,9 @@ import { GraphQLList, GraphQLNonNull, GraphQLObjectType } from 'graphql';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { DefaultArgs } from '@prisma/client/runtime/library.js';
 import { UUIDType } from './uuid.js';
-import { MemberType } from './MemberType.js';
-import { MemberTypeIdEnum } from './MemberTypeIdEnum.js';
-import { Post } from './Post.js';
+import { MemberType } from './memberType.js';
+import { MemberTypeIdEnum } from './memberType.js';
+import { Post } from './post.js';
 
 interface Props {
   prisma: PrismaClient<Prisma.PrismaClientOptions, never, DefaultArgs>;
