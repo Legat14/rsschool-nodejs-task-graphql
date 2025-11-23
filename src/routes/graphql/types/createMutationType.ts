@@ -1,9 +1,9 @@
-import { GraphQLNonNull, GraphQLObjectType, GraphQLString } from 'graphql';
+import { GraphQLNonNull, GraphQLObjectType } from 'graphql';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { DefaultArgs } from '@prisma/client/runtime/library.js';
-import { CreatePostInput, Post } from './post.js';
-import { CreateUserInput } from './user.js';
-import { GraphQLProfileInput } from './profile.js';
+import { ChangePostInput, CreatePostInput, Post } from './post.js';
+import { ChangeUserInput, CreateUserInput } from './user.js';
+import { ChangeProfileInput, CreateProfileInput } from './profile.js';
 import { UUIDType } from './uuid.js';
 
 interface Props {
@@ -33,6 +33,15 @@ export function createMutationType({ prisma, User, Profile }: Props) {
           return id;
         },
       },
+      changePost: {
+        type: Post,
+        args: {
+          id: { type: new GraphQLNonNull(UUIDType) },
+          dto: { type: new GraphQLNonNull(ChangePostInput) },
+        },
+        resolve: async (_, { id, dto }) =>
+          await prisma.post.update({ where: { id }, data: dto }),
+      },
       createUser: {
         type: User,
         args: {
@@ -50,10 +59,19 @@ export function createMutationType({ prisma, User, Profile }: Props) {
           return id;
         },
       },
+      changeUser: {
+        type: User,
+        args: {
+          id: { type: new GraphQLNonNull(UUIDType) },
+          dto: { type: new GraphQLNonNull(ChangeUserInput) },
+        },
+        resolve: async (_, { id, dto }) =>
+          await prisma.user.update({ where: { id }, data: dto }),
+      },
       createProfile: {
         type: Profile,
         args: {
-          dto: { type: new GraphQLNonNull(GraphQLProfileInput) },
+          dto: { type: new GraphQLNonNull(CreateProfileInput) },
         },
         resolve: async (_, { dto }) => await prisma.profile.create({ data: dto }),
       },
@@ -66,6 +84,15 @@ export function createMutationType({ prisma, User, Profile }: Props) {
           await prisma.profile.delete({ where: { id } });
           return id;
         },
+      },
+      changeProfile: {
+        type: Profile,
+        args: {
+          id: { type: new GraphQLNonNull(UUIDType) },
+          dto: { type: new GraphQLNonNull(ChangeProfileInput) },
+        },
+        resolve: async (_, { id, dto }) =>
+          await prisma.profile.update({ where: { id }, data: dto }),
       },
     }),
   });

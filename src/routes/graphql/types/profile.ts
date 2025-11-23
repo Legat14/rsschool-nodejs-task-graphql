@@ -33,12 +33,21 @@ export function createProfileType(
   return Profile;
 }
 
-export const GraphQLProfileInput = new GraphQLInputObjectType({
+export const CreateProfileInput = new GraphQLInputObjectType({
   name: 'CreateProfileInput',
   fields: () => ({
     isMale: { type: new GraphQLNonNull(GraphQLBoolean) },
     yearOfBirth: { type: new GraphQLNonNull(GraphQLInt) },
     memberTypeId: { type: new GraphQLNonNull(MemberTypeIdEnum) },
     userId: { type: new GraphQLNonNull(UUIDType) },
+  }),
+});
+
+export const ChangeProfileInput = new GraphQLInputObjectType({
+  name: 'ChangeProfileInput',
+  fields: () => ({
+    isMale: { type: GraphQLBoolean },
+    yearOfBirth: { type: GraphQLInt },
+    memberTypeId: { type: MemberTypeIdEnum },
   }),
 });
