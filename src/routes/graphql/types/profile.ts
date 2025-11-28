@@ -5,7 +5,7 @@ import {
   GraphQLNonNull,
   GraphQLObjectType,
 } from 'graphql';
-import { MemberType, MemberTypeIdEnum } from './memberType.js';
+import { MemberType, MemberTypeIdEnum } from './memberTypeTypes.js';
 import { UUIDType } from './uuid.js';
 
 export const Profile = new GraphQLObjectType({
